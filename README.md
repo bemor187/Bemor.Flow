@@ -151,7 +151,10 @@ Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBU
 Bemor.Flow is free and always will be. If it saves you time:
 - ⭐ **Star this repo.** It helps other people find it.
 - 📣 **Share it** with a before/after of what you made, and tag the repo.
-- ☕ **Donate:** *link coming soon.*
+- 💵 **Donate, any amount:** Cash App [$bemor187](https://cash.app/$bemor187) · PayPal [kultivatedkustoms@gmail.com](https://www.paypal.com/donate/?business=kultivatedkustoms%40gmail.com&currency_code=USD)
+- 🖥️ **Hardware or compute:** I am hoping for PS4 Pros, Dell PowerEdge servers (or similar), GPU compute or cloud credits and a gigabit switch, for Stage 2 of my PS4 language-model project [DarkGarlic LLM](https://github.com/bemor187/garlic-llm/tree/darkgarlic). [Open an issue](https://github.com/bemor187/Bemor.Flow/issues/new) to offer any of it.
+
+Thank you. It really does help. 🙏
 
 ## License
 [MIT](LICENSE) © bemor187
