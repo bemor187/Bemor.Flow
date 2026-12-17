@@ -1,18 +1,28 @@
 # promotion.md — Bemor.Flow
 
-Last reviewed: 2026-11-29 (America/New_York).
+Last reviewed: 2026-12-16 (America/New_York).
 
 ## What it is
 
 A free, open-source Chrome extension that runs one Google Flow (https://labs.google/fx/tools/flow) image-edit prompt over every image in a folder and saves the results with a naming pattern you choose. Repo: https://github.com/bemor187/Bemor.Flow
 
-Current download: Bemor.Flow v0.3.2 zip, load unpacked. Not on the Chrome Web Store.
+Current download: Bemor.Flow v0.3.2 zip, load unpacked. Not on the Chrome Web Store. v0.4.0 is built on a branch and waiting for review; do not promote it until it is merged.
 
 ## Current status
 
 - Ships today as a load-unpacked extension, v0.3.2 (2026-10-29): finds uploads by thumbnail when Flow hides file names, picker diagnostics, downloadable log. v0.3.1 added automatic retries and a failure list.
 - You load it yourself from the zip (`chrome://extensions` → Developer mode → Load unpacked). Chrome 116 or newer (desktop). A Google account with Flow access and Flow credits is required; every image uses one generation.
 - Roadmap items in the README (prompt presets, per-image prompts from a CSV, a before/after gallery, Chrome Web Store release) are unchecked.
+
+## Update 2026-12-16: v0.4.0 (in review, not released)
+
+**What changed:** many prompts per run (one per line, tagged), three source modes (folder, one image, text to image), a keep-likeness line for character work, built-in and saved prompt sets (Emotions, Turnaround, Seasons, Product backgrounds), a contact sheet per source, a live queue with Redo and Retry failed, random cooldown, a rainbow progress bar, serial numbers, an Agent-mode stop, six panel languages, and a Downloads fallback when no output folder is picked.
+
+**What works:** 30 automated tests pass, including the panel loaded in a simulated browser with a fake Flow tab (one image × 3 prompts saves 6 correctly named files; the Emotions set gives 12 prompts; duplicate file names block Start; Agent mode stops the run).
+
+**What's next:** a real run in Chrome on Flow, merge, then the v0.4.0 zip becomes the download. CSV per-image prompts, a before/after gallery and a Chrome Web Store release are still planned.
+
+**Honest limits:** not yet run against the real Flow page. Agent-mode detection is a label guess. The contact sheet and the Downloads fallback are untested in real Chrome. Translations need a native speaker's check. Likeness is helped by the prompt, not guaranteed; Flow decides the result.
 
 ## Real milestones
 
@@ -23,7 +33,7 @@ Current download: Bemor.Flow v0.3.2 zip, load unpacked. Not on the Chrome Web St
 
 ## Next up
 
-Prompt presets, per-image prompts from a CSV, a before/after gallery, then a Chrome Web Store release — all planned, none done.
+Merge and real-world test of v0.4.0 (prompt presets, many prompts per image, contact sheets). Then per-image prompts from a CSV, a before/after gallery and a Chrome Web Store release, all still planned.
 
 ## Brag points
 
@@ -34,7 +44,9 @@ Prompt presets, per-image prompts from a CSV, a before/after gallery, then a Chr
 ## Never claim
 
 - That it is on the Chrome Web Store.
-- That presets, CSV per-image prompts, the gallery, or a CWS listing are done.
+- That v0.4.0 features (presets, many prompts per image, contact sheet, six languages) are released before the PR is merged and the zip is the main download.
+- That CSV per-image prompts, the gallery, or a CWS listing are done.
+- That it guarantees a character's likeness; the prompt asks Flow to keep it.
 - Invented batch sizes, success rates, or credit costs beyond "every image uses one generation."
 - That it works unattended if the Flow tab is in the background; the README says to keep the Flow tab visible.
 

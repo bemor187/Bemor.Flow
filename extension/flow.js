@@ -72,6 +72,18 @@
   const promptBox = () => document.querySelector('[role=textbox][aria-label="What do you want to create?"]');
   const tiles = () => [...document.querySelectorAll('img[alt^="Tile displaying"]')];
 
+  // Flow's Agent mode takes over the prompt box, so a batch must not run while it is on. Flow's markup for it
+  // isn't documented: look for a pressed/checked/selected control whose label or text says "Agent".
+  function agentModeOn() {
+    const els = document.querySelectorAll('[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]');
+    for (const el of els) {
+      const txt = ((el.getAttribute('aria-label') || '') + ' ' + (el.innerText || el.textContent || '')).trim();
+      if (txt.length < 60 && /\bagent\b/i.test(txt)) return true;
+    }
+    return false;
+  }
+  window.__bfAgentModeOn = agentModeOn;   // for tests
+
   function toB64(blob) {
     return new Promise((res, rej) => {
       const r = new FileReader();
@@ -115,6 +127,15 @@
   async function run(job) {
     await waitFor('prompt box', promptBox, 30000);
     step('page ready');
+    if (job.b64) await attachImage(job);
+    else step('no source image: text to image');
+    await setPrompt(job.prompt);
+    step('prompt typed');
+    return generate(job);
+  }
+
+  // Upload the source image through Flow's own button and attach it to the prompt as an ingredient.
+  async function attachImage(job) {
     // 1. upload the reference image
     const pend = onceMessage('gw-pending-ok', 5000);
     window.postMessage({ type: 'gw-pending', name: job.name, mime: job.mime, b64: job.b64 }, '*');
@@ -180,8 +201,10 @@
     }
     step('attached as ingredient');
     if (uploadBtn()) { closePicker(); await sleep(800); }
-    await setPrompt(job.prompt);
-    step('prompt typed');
+  }
+
+  // Click Generate and collect the new images.
+  async function generate(job) {
     // 4. generate and wait for new tiles
     const before = new Set(tiles().map((i) => i.src));
     const go = await waitFor('Start generation', () => { const b = btn('Start generation'); return b && !b.disabled ? b : null; }, 10000);
@@ -211,7 +234,7 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, send) => {
     if (msg.cmd === 'ping') {
-      send({ ready: !!promptBox(), url: location.href });
+      send({ ready: !!promptBox(), url: location.href, agent: agentModeOn() });
       return;
     }
     if (msg.cmd === 'run') {
