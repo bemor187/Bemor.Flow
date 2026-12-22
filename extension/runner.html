@@ -117,6 +117,15 @@
   .qrow.done .st{color:var(--ok)} .qrow.failed .st{color:var(--err)}
   .qrow button{padding:4px 8px;font-size:11px}
   @media (prefers-reduced-motion:reduce){ #bar{animation:none} }
+  /* sponsor slot (sponsor.js): hidden until a uShip affiliate link is set */
+  .sponsor-slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:9px 12px;
+    background:#0007;border:1px dashed #f5c51866;border-radius:10px;font-size:12px}
+  .sponsor-slot[hidden],.sponsor-setting[hidden]{display:none}
+  .sp-tag{font:10.5px/1 var(--head);letter-spacing:.06em;color:#111;background:var(--line);padding:3px 6px 2px;border-radius:3px}
+  .sp-link{flex:1;min-width:150px;color:var(--ink);text-decoration:underline;text-decoration-color:#f5c51888}
+  .sp-link:hover{color:var(--line)}
+  .sp-hide{padding:3px 8px;font-size:11px}
+  .sponsor-setting{margin:4px 0 0;color:var(--dim)}
 </style></head><body>
 
 <header>
@@ -239,8 +248,13 @@
   <div class="row logtools"><button id="dlLog" data-i18n="dlLog">⬇ Download log</button><button id="copyLog" data-i18n="copyLog">Copy log</button><button id="clearLog" data-i18n="clear">Clear</button></div>
 </section>
 
+<!-- uShip sponsored link: filled in by sponsor.js, hidden until its LINK is set. Keep these two on every extension page. -->
+<aside class="sponsor-slot" aria-label="Sponsored" hidden></aside>
+<div class="sponsor-setting" hidden></div>
+
 <script src="lib.js"></script>
 <script src="presets.js"></script>
 <script src="i18n.js"></script>
 <script src="runner.js"></script>
+<script src="sponsor.js"></script>
 </body></html>

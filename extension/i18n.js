@@ -28,6 +28,7 @@
       scanner: 'SCANNER', dlLog: '⬇ Download log', copyLog: 'Copy log', clear: 'Clear',
       setName: 'Set name', sure: 'Sure?', countNone: '{p} prompt(s) = {j} generation(s)',
       dupNames: 'Two jobs would save to the same file. Add {tag} or {i} to the name pattern.',
+      spTag: 'Sponsored · uShip', spText: 'Shipping something big? Compare quotes on uShip', spHide: 'Hide', spShow: 'Show the sponsored link',
     },
     es: {
       tagline: 'Prompts por lotes sobre imágenes. Con tus nombres.',
@@ -53,6 +54,7 @@
       scanner: 'ESCÁNER', dlLog: '⬇ Descargar registro', copyLog: 'Copiar registro', clear: 'Limpiar',
       setName: 'Nombre del conjunto', sure: '¿Seguro?', countNone: '{p} prompt(s) = {j} generación(es)',
       dupNames: 'Dos trabajos guardarían el mismo archivo. Añade {tag} o {i} al patrón de nombre.',
+      spTag: 'Patrocinado · uShip', spText: '¿Envías algo grande? Compara cotizaciones en uShip', spHide: 'Ocultar', spShow: 'Mostrar el enlace patrocinado',
     },
     vi: {
       tagline: 'Chạy prompt hàng loạt trên ảnh. Đặt tên theo ý bạn.',
@@ -78,6 +80,7 @@
       scanner: 'NHẬT KÝ', dlLog: '⬇ Tải nhật ký', copyLog: 'Sao chép nhật ký', clear: 'Xóa',
       setName: 'Tên bộ', sure: 'Chắc chưa?', countNone: '{p} prompt = {j} lượt tạo',
       dupNames: 'Hai việc sẽ lưu cùng một tệp. Thêm {tag} hoặc {i} vào mẫu tên.',
+      spTag: 'Tài trợ · uShip', spText: 'Cần gửi hàng cồng kềnh? So sánh báo giá trên uShip', spHide: 'Ẩn', spShow: 'Hiện liên kết tài trợ',
     },
     zh: {
       tagline: '批量对图片运行提示词，按你的方式命名。',
@@ -103,6 +106,7 @@
       scanner: '日志', dlLog: '⬇ 下载日志', copyLog: '复制日志', clear: '清空',
       setName: '提示词集名称', sure: '确定？', countNone: '{p} 个提示词 = {j} 次生成',
       dupNames: '有两个任务会保存到同一个文件。请在命名模式中加入 {tag} 或 {i}。',
+      spTag: '赞助 · uShip', spText: '要运送大件物品？在 uShip 上比较报价', spHide: '隐藏', spShow: '显示赞助链接',
     },
     ko: {
       tagline: '이미지에 프롬프트를 일괄 실행하고 원하는 이름으로 저장합니다.',
@@ -128,6 +132,7 @@
       scanner: '로그', dlLog: '⬇ 로그 다운로드', copyLog: '로그 복사', clear: '지우기',
       setName: '세트 이름', sure: '정말요?', countNone: '프롬프트 {p}개 = 생성 {j}회',
       dupNames: '두 작업이 같은 파일에 저장됩니다. 이름 규칙에 {tag} 또는 {i}를 추가하세요.',
+      spTag: '스폰서 · uShip', spText: '큰 물건을 보내시나요? uShip에서 견적을 비교하세요', spHide: '숨기기', spShow: '스폰서 링크 표시',
     },
     ja: {
       tagline: '画像にプロンプトを一括実行。名前は思いどおりに。',
@@ -153,6 +158,7 @@
       scanner: 'ログ', dlLog: '⬇ ログを保存', copyLog: 'ログをコピー', clear: 'クリア',
       setName: 'セット名', sure: '本当に？', countNone: 'プロンプト {p} 件 = 生成 {j} 回',
       dupNames: '2つのジョブが同じファイルに保存されます。命名パターンに {tag} か {i} を加えてください。',
+      spTag: 'スポンサー · uShip', spText: '大きな荷物を送りますか？uShip で見積もりを比較', spHide: '非表示', spShow: 'スポンサーリンクを表示',
     },
   };
   const LANGS = { en: 'English', es: 'Español', vi: 'Tiếng Việt', zh: '中文', ko: '한국어', ja: '日本語' };

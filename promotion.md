@@ -24,6 +24,16 @@ Current download: Bemor.Flow v0.3.2 zip, load unpacked. Not on the Chrome Web St
 
 **Honest limits:** not yet run against the real Flow page. Agent-mode detection is a label guess. The contact sheet and the Downloads fallback are untested in real Chrome. Translations need a native speaker's check. Likeness is helped by the prompt, not guaranteed; Flow decides the result.
 
+## Update 2026-12-22: v0.5.0 (in review, not released)
+
+**What changed:** a sponsored-link slot for uShip at the bottom of the panel, marked "Sponsored · uShip". It is off until an affiliate link is added, and users can hide it.
+
+**What works:** 35 automated tests pass, including the slot staying hidden with no link, refusing links that aren't uShip, opening in a new tab and hiding on request.
+
+**What's next:** the owner applies to uShip's affiliate program and pastes the link into `extension/sponsor.js`; merge; a quick look in real Chrome.
+
+**Honest limits:** not seen in real Chrome yet. Promote the link as sponsored, never as a feature or a recommendation. A Web Store listing must say the extension shows an affiliate link. Translations of the four new labels are machine-quality.
+
 ## Real milestones
 
 - v0.3.0: batch one prompt over a folder of images.

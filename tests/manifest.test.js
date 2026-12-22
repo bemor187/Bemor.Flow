@@ -15,7 +15,7 @@ test('manifest loads in Chrome: description within 132 characters, files exist',
 test('panel loads its scripts in dependency order', () => {
   const html = fs.readFileSync(path.join(ext, 'runner.html'), 'utf8');
   const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((x) => x[1]);
-  assert.deepEqual(order, ['lib.js', 'presets.js', 'i18n.js', 'runner.js']);
+  assert.deepEqual(order, ['lib.js', 'presets.js', 'i18n.js', 'runner.js', 'sponsor.js']);
   for (const f of order) assert.ok(fs.existsSync(path.join(ext, f)), f);
 });
 
@@ -30,4 +30,15 @@ test('Flow on both hosts; downloads permission for the fallback', () => {
 test('versions agree', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
   assert.equal(pkg.version, m.version);
+});
+
+test('every extension page carries the sponsor slot and loads sponsor.js', () => {
+  const pages = fs.readdirSync(ext).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length >= 1);
+  for (const f of pages) {
+    const html = fs.readFileSync(path.join(ext, f), 'utf8');
+    assert.match(html, /class="sponsor-slot"[^>]*hidden/, f);
+    assert.match(html, /class="sponsor-setting"[^>]*hidden/, f);
+    assert.match(html, /<script src="sponsor.js"><\/script>/, f);
+  }
 });

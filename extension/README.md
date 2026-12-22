@@ -43,3 +43,9 @@ Each job (image × prompt) costs one Flow generation (two images) of credits.
   guess from labels and has not been tried against every Flow layout.
 - `lib.js` holds the pure logic (prompt parsing, job list, naming, collisions, cooldown, sheet layout) and is
   covered by `npm test`.
+
+## Sponsored link
+`sponsor.js` fills a small "Sponsored · uShip" link at the bottom of every extension page. It is hidden until
+`LINK` at the top of `sponsor.js` holds an https uShip affiliate link (uship.com or an Impact tracking
+domain). Users can hide it with **Hide** or the **Show the sponsored link** box. Any new extension page needs
+the `.sponsor-slot` and `.sponsor-setting` elements and `<script src="sponsor.js">`.
