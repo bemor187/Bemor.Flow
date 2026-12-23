@@ -150,3 +150,40 @@ test('switching to Japanese relabels the panel', async () => {
   assert.equal(p.w.document.documentElement.lang, 'ja');
   p.dom.window.close();
 });
+
+test('sponsor slot: hidden with no link; labeled, opens in a new tab and can be hidden once a link is set', async () => {
+  const p = await openPanel();
+  const slot = p.w.document.querySelector('.sponsor-slot');
+  const setting = p.w.document.querySelector('.sponsor-setting');
+  assert.equal(slot.hidden, true);            // shipped build: LINK is empty
+  assert.equal(setting.hidden, true);
+  assert.equal(slot.textContent, '');
+
+  assert.equal(p.w.BFSponsor.mount(p.w.document, 'https://uship.pxf.io/abc123'), true);
+  assert.equal(slot.hidden, false);
+  const a = slot.querySelector('a');
+  assert.equal(a.href, 'https://uship.pxf.io/abc123');
+  assert.equal(a.target, '_blank');
+  assert.match(a.rel, /sponsored/);
+  assert.match(slot.textContent, /Sponsored · uShip/);
+
+  slot.querySelector('.sp-hide').click();     // the person hides it
+  assert.equal(slot.hidden, true);
+  assert.equal(p.w.localStorage.getItem('bf-hideSponsor'), '1');
+  const box = setting.querySelector('input');
+  assert.equal(setting.hidden, false);
+  assert.equal(box.checked, false);
+  box.checked = true; box.dispatchEvent(new p.w.Event('change'));
+  assert.equal(slot.hidden, false);
+
+  p.set('lang', 'ja', 'change');              // follows the panel language
+  assert.match(slot.textContent, /スポンサー/);
+  p.dom.window.close();
+});
+
+test('sponsor slot refuses a link that is not uShip', async () => {
+  const p = await openPanel();
+  assert.equal(p.w.BFSponsor.mount(p.w.document, 'https://example.com/'), false);
+  assert.equal(p.w.document.querySelector('.sponsor-slot').hidden, true);
+  p.dom.window.close();
+});

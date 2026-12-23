@@ -14,11 +14,14 @@
   <a href="#support-the-project">Support</a>
 </p>
 
-<p align="center"><a href="https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.4.0.zip"><b>⬇ Download Bemor.Flow v0.4.0</b></a></p>
+<p align="center"><a href="https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.5.0.zip"><b>⬇ Download Bemor.Flow v0.5.0</b></a></p>
 
 <p align="center"><img src="docs/panel.png" width="320" alt="The Bemor.Flow side panel next to Google Flow"></p>
 
 ---
+
+## What's new in v0.5.0
+- **Sponsored link slot:** room for one uShip link on every Bemor.Flow page, clearly marked **Sponsored · uShip**. It stays hidden until a uShip affiliate link is added, and anyone can hide it. See [Sponsored link](#sponsored-link).
 
 ## What's new in v0.4.0
 - **Three modes:** a folder of images, **one image**, or **no image** (text to image).
@@ -48,7 +51,7 @@ Making the same edit to 50 images in Flow by hand means 50 uploads, 50 prompts, 
 ## Install
 Bemor.Flow isn't on the Chrome Web Store yet, so you load it yourself. It takes about two minutes.
 
-1. **Download.** Grab **[Bemor.Flow-v0.4.0.zip](https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.4.0.zip)** and unzip it somewhere you'll keep it, e.g. `Documents\Bemor.Flow`.
+1. **Download.** Grab **[Bemor.Flow-v0.5.0.zip](https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.5.0.zip)** and unzip it somewhere you'll keep it, e.g. `Documents\Bemor.Flow`.
 2. **Open extensions.** In Chrome, go to `chrome://extensions`.
 3. **Developer mode.** Switch on **Developer mode** (top right).
 4. **Load it.** Click **Load unpacked** and select the unzipped **`Bemor.Flow`** folder (the one that contains `manifest.json`). If you cloned the repo instead, pick its `extension` folder.
@@ -159,8 +162,13 @@ Keep **Keep likeness** ticked so every prompt starts with the "same character, s
 
 **Reporting a problem:** click **⬇ Download log** under the Scanner and attach the file to a [new issue](../../issues/new). It includes your settings and every step of the run.
 
+## Sponsored link
+Bemor.Flow can show one small sponsored link to [uShip](https://www.uship.com) at the bottom of its panel, marked **Sponsored · uShip**. It is an affiliate link: if you click it and book a shipment, uShip may pay the project a commission. Nothing loads from uShip and nothing is tracked until you click. Untick **Show the sponsored link** (or press **Hide**) to remove it.
+
+For maintainers: the link is empty in the code, so the slot is hidden. To turn it on, paste your own uShip affiliate link into `LINK` at the top of `extension/sponsor.js`. Only `https` links on `uship.com` or Impact's tracking domains are accepted. If you publish on the Chrome Web Store, say on the listing that the extension shows a uShip affiliate link, because the store's affiliate rules ask for that disclosure before install.
+
 ## Privacy and safety
-- Everything runs locally in your browser. Bemor.Flow has no server, no tracking and no analytics.
+- Everything runs locally in your browser. Bemor.Flow has no server, no tracking and no analytics. The optional sponsored link only contacts uShip if you click it.
 - Your images go only to Google Flow, in your own signed-in session, just as if you uploaded them by hand.
 - Permissions used: `tabs` (find the Flow tab), `debugger` (real clicks on the Flow tab), `sidePanel` (the panel), `downloads` (saving to `Downloads/Bemor.Flow` when no output folder is picked), and access to `flow.google.com` and `labs.google/fx` only.
 - The extension can read and write only the folders you pick, and only while the panel is open.

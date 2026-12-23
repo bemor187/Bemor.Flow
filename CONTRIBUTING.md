@@ -23,6 +23,7 @@ Files:
 | `extension/lib.js` | Pure logic shared by the panel and the tests: prompt parsing, jobs, names, collisions, cooldown, sheet layout. |
 | `extension/presets.js` | Built-in prompt sets and the default likeness text. |
 | `extension/i18n.js` | Panel text in six languages. |
+| `extension/sponsor.js` | The uShip sponsored-link slot. Hidden until `LINK` is set; every extension page needs the `.sponsor-slot` and `.sponsor-setting` elements and this script (a test checks). |
 | `extension/flow.js` | Content script that drives the Flow page (upload, attach, prompt, generate, collect images). |
 | `extension/inject.js` | Runs in the page and hands the file to Flow's upload dialog. |
 | `extension/background.js` | Opens the side panel and sends real (trusted) clicks through the debugger API. |
