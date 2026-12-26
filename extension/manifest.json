@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bemor.Flow",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Runs Google Flow prompts over a folder, one image or text alone, and saves every result under names you choose.",
   "action": {
     "default_title": "Open Bemor.Flow",
@@ -19,7 +19,9 @@
     "tabs",
     "debugger",
     "sidePanel",
-    "downloads"
+    "downloads",
+    "storage",
+    "alarms"
   ],
   "host_permissions": [
     "https://flow.google.com/*",
@@ -45,6 +47,7 @@
         "https://labs.google/fx/*/tools/flow/project/*"
       ],
       "js": [
+        "lib.js",
         "flow.js"
       ],
       "run_at": "document_idle"

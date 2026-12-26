@@ -7,18 +7,22 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#whats-new-in-v040">What's new</a> ·
+  <a href="#whats-new-in-v060">What's new</a> ·
+  <a href="docs/API.md">Agent API</a> ·
   <a href="#naming-your-results">Naming</a> ·
   <a href="#example-prompts">Examples</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="#support-the-project">Support</a>
 </p>
 
-<p align="center"><a href="https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.5.0.zip"><b>⬇ Download Bemor.Flow v0.5.0</b></a></p>
+<p align="center"><a href="https://github.com/bemor187/Bemor.Flow/raw/main/dist/Bemor.Flow-v0.6.0.zip"><b>⬇ Download Bemor.Flow v0.6.0</b></a></p>
 
 <p align="center"><img src="docs/panel.png" width="320" alt="The Bemor.Flow side panel next to Google Flow"></p>
 
 ---
+
+## What's new in v0.6.0
+- **Agent API:** AI agents and scripts can run Bemor.Flow jobs without clicking the panel: from headless Chromium (Playwright, Puppeteer), from JavaScript on the Flow page (`window.bemorFlow`, for agents like Claude in Chrome), over a local HTTP bridge (desktop agents, a Raspberry Pi), and as an MCP server. A ready-made headless batch runner is in `tools/headless.mjs`. Both switches are off until you tick them in the new **Agents** card. See [docs/API.md](docs/API.md).
 
 ## What's new in v0.5.0
 - **Sponsored link slot:** room for one uShip link on every Bemor.Flow page, clearly marked **Sponsored · uShip**. It stays hidden until a uShip affiliate link is added, and anyone can hide it. See [Sponsored link](#sponsored-link).
@@ -170,8 +174,9 @@ For maintainers: the link is empty in the code, so the slot is hidden. To turn i
 ## Privacy and safety
 - Everything runs locally in your browser. Bemor.Flow has no server, no tracking and no analytics. The optional sponsored link only contacts uShip if you click it.
 - Your images go only to Google Flow, in your own signed-in session, just as if you uploaded them by hand.
-- Permissions used: `tabs` (find the Flow tab), `debugger` (real clicks on the Flow tab), `sidePanel` (the panel), `downloads` (saving to `Downloads/Bemor.Flow` when no output folder is picked), and access to `flow.google.com` and `labs.google/fx` only.
+- Permissions used: `tabs` (find the Flow tab), `debugger` (real clicks on the Flow tab), `sidePanel` (the panel), `downloads` (saving to `Downloads/Bemor.Flow` when no output folder is picked), `storage` and `alarms` (the Agents card's switches and keeping the optional bridge connected), and access to `flow.google.com` and `labs.google/fx` only.
 - The extension can read and write only the folders you pick, and only while the panel is open.
+- The agent API is off by default. With it on, anything that can run code on the Flow page (page API) or that holds the bridge token (bridge) can run jobs and spend your Flow generations. The bridge listens only on this computer unless you start it with `--host`, and refuses requests from web pages.
 
 ## Disclaimer
 Bemor.Flow is an unofficial community tool. It is not affiliated with or endorsed by Google. It automates your own Flow session, so you're responsible for using it within Google's terms and for the credits it uses. Flow's page changes from time to time, which can break automation until Bemor.Flow is updated.
@@ -183,6 +188,7 @@ More features are on the way. Ideas so far:
 - [x] Contact sheet of results (v0.4.0)
 - [ ] Per-image prompts from a CSV
 - [ ] Before/after preview gallery in the panel (the queue shows thumbnails)
+- [x] Agent API: headless, page API, local bridge, MCP (v0.6.0)
 - [ ] Chrome Web Store release
 
 Have an idea? [Open an issue](../../issues/new).

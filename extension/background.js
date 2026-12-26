@@ -1,3 +1,6 @@
+// lib.js: shared checks and naming. agent.js: the agent API (self.bemorFlowAgent) and the optional local bridge.
+importScripts('lib.js', 'agent.js');
+
 // The runner lives in Chrome's side panel so the Flow tab stays in front next to it.
 chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});

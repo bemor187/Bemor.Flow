@@ -44,6 +44,12 @@ Each job (image × prompt) costs one Flow generation (two images) of credits.
 - `lib.js` holds the pure logic (prompt parsing, job list, naming, collisions, cooldown, sheet layout) and is
   covered by `npm test`.
 
+## Agent API
+`agent.js` (loaded by `background.js`) exposes `self.bemorFlowAgent.run(job)` / `status()` for headless runners
+and serves the optional local bridge (`bridge/bemorflow-bridge.mjs`) over a WebSocket. `inject.js` adds
+`window.bemorFlow` to the Flow page and `flow.js` answers it when the page API switch is on. `agents.js` is the
+panel's Agents card. Jobs are checked by `validateAgentJob` in `lib.js`. Full guide: `docs/API.md`.
+
 ## Sponsored link
 `sponsor.js` fills a small "Sponsored · uShip" link at the bottom of every extension page. It is hidden until
 `LINK` at the top of `sponsor.js` holds an https uShip affiliate link (uship.com or an Impact tracking
