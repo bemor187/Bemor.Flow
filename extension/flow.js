@@ -232,14 +232,58 @@
     return out;
   }
 
+  // One job at a time on this page, whoever asks (the side panel, the background agent API or the page API).
+  let busy = false;
+  async function runGuarded(job) {
+    if (busy) throw new Error('The Flow tab is busy with another job.');
+    busy = true;
+    try { return await run(job); } finally { busy = false; }
+  }
+
   chrome.runtime.onMessage.addListener((msg, _sender, send) => {
     if (msg.cmd === 'ping') {
-      send({ ready: !!promptBox(), url: location.href, agent: agentModeOn() });
+      send({ ready: !!promptBox(), url: location.href, agent: agentModeOn(), busy });
       return;
     }
     if (msg.cmd === 'run') {
-      run(msg.job).then((images) => send({ ok: true, images }), (e) => send({ ok: false, error: String(e.message || e) }));
+      runGuarded(msg.job).then((images) => send({ ok: true, images }), (e) => send({ ok: false, error: String(e.message || e) }));
       return true; // async
     }
   });
+
+  // Page API: window.bemorFlow (made by inject.js in the page) posts 'bf-api-call' messages here.
+  // Off unless "Let agents use the page API" is ticked in the panel. Runs in place: the page is not reloaded,
+  // so the caller should reload between jobs if a previous ingredient could still be attached.
+  async function pageApiEnabled() {
+    try { return !!(await chrome.storage.local.get('bfAgentPage')).bfAgentPage; } catch (e) { return false; }
+  }
+  async function pageCall(method, params) {
+    if (method === 'status') {
+      return { version: chrome.runtime.getManifest().version, api: self.BF.AGENT_API_VERSION,
+        ready: !!promptBox(), agentMode: agentModeOn(), busy };
+    }
+    if (method !== 'run') throw new Error('unknown method ' + method);
+    const job = self.BF.validateAgentJob(params);
+    if (job.save) throw new Error('job.save is not available from the page API; save the returned images yourself');
+    if (agentModeOn()) throw new Error('Agent mode is on in Flow. Turn it off first.');
+    const images = await runGuarded({
+      name: job.image ? job.image.base + '_src_' + Date.now().toString(36) + '.jpg' : '',
+      mime: job.image ? job.image.mime : '',
+      b64: job.image ? job.image.b64 : null,
+      prompt: job.prompt, count: job.count, timeout: job.timeoutSec * 1000,
+    });
+    return { ok: true, images };
+  }
+  window.addEventListener('message', async (e) => {
+    const d = e.data;
+    if (e.source !== window || !d || d.type !== 'bf-api-call' || d.id == null) return;
+    const reply = (body) => window.postMessage(Object.assign({ type: 'bf-api-result', id: d.id }, body), '*');
+    if (!(await pageApiEnabled())) {
+      reply({ error: 'The Bemor.Flow page API is off. Tick "Let agents use the page API" in the Bemor.Flow panel.' });
+      return;
+    }
+    try { reply({ result: await pageCall(d.method, d.params) }); }
+    catch (err) { reply({ error: String(err && err.message || err) }); }
+  });
+  window.__bfPageCall = pageCall;   // for tests
 })();

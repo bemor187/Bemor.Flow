@@ -132,7 +132,53 @@
 
   const extFor = (type) => (/png/i.test(type) ? '.png' : /webp/i.test(type) ? '.webp' : '.jpg');
 
-  const api = { pad, today, cleanSegment, applyName, parsePrompts, buildJobs, collisions, cooldownMs, sheetLayout, extFor };
+  // ---------- agent API ----------
+  const AGENT_API_VERSION = 1;
+  const IMAGE_TYPES = /^image\/(jpeg|png|webp)$/;
+  const MAX_IMAGE_B64 = 20 * 1024 * 1024;   // ~15 MB of image data
+  const MAX_PROMPT = 8000;
+
+  // A relative save path: "/" for folders, no "..", no drive letters, nothing Windows refuses. '' when unusable.
+  function safeRelPath(p) {
+    const parts = String(p || '').replace(/\\/g, '/').split('/');
+    if (parts.some((x) => x.trim() === '..')) return '';
+    return parts.map(cleanSegment).filter(Boolean).join('/');
+  }
+
+  // Checks one job sent by an agent (page API, background API or bridge) and returns the job the runner uses.
+  // job: { prompt, image?: { b64, mime?, name? }, count?: 1|2, timeoutSec?, save?: 'folder/name' (no extension) }
+  // Throws an Error whose message says what to fix.
+  function validateAgentJob(job) {
+    if (!job || typeof job !== 'object') throw new Error('job must be an object');
+    const prompt = typeof job.prompt === 'string' ? job.prompt.trim() : '';
+    if (!prompt) throw new Error('job.prompt is required');
+    if (prompt.length > MAX_PROMPT) throw new Error('job.prompt is longer than ' + MAX_PROMPT + ' characters');
+    const count = job.count == null ? 1 : Number(job.count);
+    if (count !== 1 && count !== 2) throw new Error('job.count must be 1 or 2');
+    const timeoutSec = job.timeoutSec == null ? 240 : Number(job.timeoutSec);
+    if (!(timeoutSec >= 30 && timeoutSec <= 900)) throw new Error('job.timeoutSec must be between 30 and 900');
+    let image = null;
+    if (job.image != null) {
+      const im = job.image;
+      if (typeof im !== 'object' || typeof im.b64 !== 'string' || !im.b64) throw new Error('job.image.b64 must be base64 image data');
+      const b64 = im.b64.replace(/^data:[^,]*,/, '').replace(/\s+/g, '');
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) throw new Error('job.image.b64 is not base64');
+      if (b64.length > MAX_IMAGE_B64) throw new Error('job.image is too big (15 MB at most)');
+      const mime = im.mime || 'image/jpeg';
+      if (!IMAGE_TYPES.test(mime)) throw new Error('job.image.mime must be image/jpeg, image/png or image/webp');
+      const base = cleanSegment(String(im.name || 'agent').replace(/\.[^.]+$/, '')) || 'agent';
+      image = { b64, mime, base };
+    }
+    let save = '';
+    if (job.save != null && job.save !== '') {
+      save = safeRelPath(job.save);
+      if (!save) throw new Error('job.save must be a relative path like "folder/name" (no "..")');
+    }
+    return { prompt, image, count, timeoutSec, save };
+  }
+
+  const api = { pad, today, cleanSegment, applyName, parsePrompts, buildJobs, collisions, cooldownMs, sheetLayout, extFor,
+    AGENT_API_VERSION, safeRelPath, validateAgentJob };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BF = api;
 })(typeof self !== 'undefined' ? self : this);

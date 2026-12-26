@@ -34,6 +34,16 @@ Current download: Bemor.Flow v0.3.2 zip, load unpacked. Not on the Chrome Web St
 
 **Honest limits:** not seen in real Chrome yet. Promote the link as sponsored, never as a feature or a recommendation. A Web Store listing must say the extension shows an affiliate link. Translations of the four new labels are machine-quality.
 
+## Update 2026-12-26: v0.6.0 agent API (in review, not released)
+
+**What changed:** AI agents and scripts can run Bemor.Flow without clicking the panel: headless Chromium (Playwright), JavaScript on the Flow page (`window.bemorFlow`), a local HTTP bridge for desktop agents and Raspberry Pis, and an MCP server. A headless batch runner reads a prompts file and a source folder and saves named results. Off until switched on in the new Agents card.
+
+**What works:** 26 new automated tests pass with a fake Chrome and a fake Flow tab: job checks, one-job-at-a-time, token and web-page refusal on the bridge, 3 MB images over the bridge socket, MCP tool calls, headless job naming.
+
+**What's next:** merge, then a real run: headless Chromium with the extension, the bridge on the brain Pi, an MCP client.
+
+**Honest limits:** never run in real Chrome, headless Chromium, on a Pi or against the live Flow page. Google may refuse sign-in in an automated browser. Each job still uses a Flow generation. Heavy unattended use can put a Google account at risk; nothing here gets past Google's checks.
+
 ## Real milestones
 
 - v0.3.0: batch one prompt over a folder of images.
@@ -53,6 +63,8 @@ Merge and real-world test of v0.4.0 (prompt presets, many prompts per image, con
 
 ## Never claim
 
+- That the agent API (v0.6.0) is released or proven on the live Flow page before it is merged and run for real.
+- That it runs Flow without a Google account, credits, or a person for sign-in and checks.
 - That it is on the Chrome Web Store.
 - That v0.4.0 features (presets, many prompts per image, contact sheet, six languages) are released before the PR is merged and the zip is the main download.
 - That CSV per-image prompts, the gallery, or a CWS listing are done.

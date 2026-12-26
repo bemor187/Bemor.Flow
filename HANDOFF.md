@@ -4,6 +4,17 @@
 
 Agents: after each work session, update `promotion.md` with what changed, what works, what's next, and honest limits. See the README for project context.
 
+## 2026-12-26: v0.6.0 agent API (branch `feat/agent-api`, not merged)
+- Four ways for agents to run jobs, all one at a time on the same Flow tab, full guide in `docs/API.md`:
+  background API `self.bemorFlowAgent` (`extension/agent.js`, for Playwright/Puppeteer), page API `window.bemorFlow`
+  (`inject.js` + `flow.js`, off until "Let agents use the page API" is ticked), local bridge
+  `bridge/bemorflow-bridge.mjs` (HTTP + token, extension connects out over WebSocket, off until ticked), MCP stdio
+  server `bridge/mcp.mjs`. Headless batch runner `tools/headless.mjs` (needs Playwright, not a repo dependency).
+- Job checks in `lib.js` (`validateAgentJob`, `safeRelPath`). `flow.js` now refuses a second job while one runs.
+- New panel card `extension/agents.js` (English only, no translations yet). New permissions `storage`, `alarms` (no install warning).
+- Tests: 26 new (agent, bridge, mcp-headless, pageapi), all with fakes and Node only. jsdom tests (flow, panel) not re-run in this session.
+- Not done: any real Chrome, headless Chromium, Pi or live Flow run.
+
 ## 2026-12-22: v0.5.0 (branch `feat/uship-sponsor-slot`, not merged)
 - Added `extension/sponsor.js`: a uShip sponsored-link slot on every extension page (today only `runner.html`, the side panel). Labeled "Sponsored · uShip", opens in a new tab with `rel="sponsored noopener noreferrer"`, text only, no remote assets. Hide button plus a "Show the sponsored link" box (Chrome Web Store: ads must be removable in settings).
 - Hidden until `LINK` in `sponsor.js` holds an https link on uship.com or an Impact tracking domain (pxf.io, sjv.io, 7eer.net, ojrq.net, evyy.net). Ships empty.

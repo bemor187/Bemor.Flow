@@ -15,7 +15,7 @@ test('manifest loads in Chrome: description within 132 characters, files exist',
 test('panel loads its scripts in dependency order', () => {
   const html = fs.readFileSync(path.join(ext, 'runner.html'), 'utf8');
   const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((x) => x[1]);
-  assert.deepEqual(order, ['lib.js', 'presets.js', 'i18n.js', 'runner.js', 'sponsor.js']);
+  assert.deepEqual(order, ['lib.js', 'presets.js', 'i18n.js', 'runner.js', 'agents.js', 'sponsor.js']);
   for (const f of order) assert.ok(fs.existsSync(path.join(ext, f)), f);
 });
 

@@ -1,12 +1,12 @@
 {
   "name": "bemor.flow",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Tests for the Bemor.Flow Chrome extension. The extension itself needs no build step.",
   "license": "MIT",
   "scripts": {
     "test": "node --test",
-    "check": "node --check extension/lib.js && node --check extension/i18n.js && node --check extension/presets.js && node --check extension/runner.js && node --check extension/flow.js && node --check extension/background.js && node --check extension/inject.js && node --check extension/sponsor.js"
+    "check": "node --check extension/lib.js && node --check extension/i18n.js && node --check extension/presets.js && node --check extension/runner.js && node --check extension/flow.js && node --check extension/background.js && node --check extension/inject.js && node --check extension/sponsor.js && node --check extension/agent.js && node --check extension/agents.js && node --check bridge/bemorflow-bridge.mjs && node --check bridge/mcp.mjs && node --check tools/headless.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"

@@ -28,4 +28,25 @@
     }
     return origClick.call(this);
   };
+
+  // Page API for agents (Playwright, Puppeteer, Claude in Chrome): await window.bemorFlow.run({ prompt }).
+  // The extension answers only when "Let agents use the page API" is ticked in its panel. See docs/API.md.
+  let seq = 0;
+  const calls = new Map();
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== window || !d || d.type !== 'bf-api-result' || !calls.has(d.id)) return;
+    const { res, rej } = calls.get(d.id);
+    calls.delete(d.id);
+    if (d.error) rej(new Error(d.error)); else res(d.result);
+  });
+  const call = (method, params) => new Promise((res, rej) => {
+    const id = 'bf' + (++seq) + '_' + Date.now().toString(36);
+    calls.set(id, { res, rej });
+    window.postMessage({ type: 'bf-api-call', id, method, params }, '*');
+  });
+  Object.defineProperty(window, 'bemorFlow', {
+    value: Object.freeze({ api: 1, status: () => call('status'), run: (job) => call('run', job) }),
+    enumerable: false, configurable: false, writable: false,
+  });
 })();
