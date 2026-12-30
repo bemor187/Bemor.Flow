@@ -2,6 +2,10 @@
 
 Thanks for helping out.
 
+## Agent file claims
+
+Agents (and people working beside them) claim files with a `CLAIM` comment on the issue or PR before changing them. The first claim on a file wins; if a file is taken, pick other work. Rules: [AGENT_CLAIMS.md](AGENT_CLAIMS.md).
+
 ## Reporting a bug
 Open an issue and include:
 - What you did and what you expected.
