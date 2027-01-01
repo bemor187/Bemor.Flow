@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test",
-    "check": "node --check extension/lib.js && node --check extension/i18n.js && node --check extension/presets.js && node --check extension/runner.js && node --check extension/flow.js && node --check extension/background.js && node --check extension/inject.js && node --check extension/sponsor.js && node --check extension/agent.js && node --check extension/agents.js && node --check bridge/bemorflow-bridge.mjs && node --check bridge/mcp.mjs && node --check tools/headless.mjs"
+    "check": "node tools/check-syntax.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"
