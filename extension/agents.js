@@ -4,15 +4,23 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   if (!$('agentsCard') || !chrome.storage) return;
+  const t = BFi18n.t;
   const store = chrome.storage.local;
   const KEYS = ['bfAgentPage', 'bfBridge', 'bfBridgeUrl', 'bfBridgeToken'];
 
   async function paintState() {
     try {
       const s = await chrome.runtime.sendMessage({ cmd: 'agent-bridge-state' });
-      $('bridgeState').textContent = 'Bridge: ' + (s ? s.state + (s.error ? ' (' + s.error + ')' : '') : 'unknown');
-    } catch (e) { $('bridgeState').textContent = 'Bridge: unknown'; }
+      const state = s ? s.state + (s.error ? ' (' + s.error + ')' : '') : t('bridgeUnknown');
+      $('bridgeState').textContent = t('bridgeState', { s: state });
+    } catch (e) { $('bridgeState').textContent = t('bridgeState', { s: t('bridgeUnknown') }); }
   }
+  function paintLabels() {
+    $('bridgeUrl').setAttribute('aria-label', t('bridgeAddr'));
+    $('bridgeToken').setAttribute('aria-label', t('bridgeTokenLabel'));
+  }
+  paintLabels();
+  $('lang').addEventListener('change', () => { paintLabels(); paintState(); });
 
   store.get(KEYS).then((s) => {
     $('agentPage').checked = !!s.bfAgentPage;
